@@ -6,6 +6,7 @@ return {
         "go",
         "bash",
         "html",
+        "css",
         "javascript",
         "json",
         "lua",

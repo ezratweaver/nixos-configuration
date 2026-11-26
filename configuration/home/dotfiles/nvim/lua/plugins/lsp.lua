@@ -31,7 +31,6 @@ return {
             },
           },
         },
-        ts_ls = {},
         blueprint_ls = {},
         nil_ls = {},
         astro = {}

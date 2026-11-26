@@ -11,6 +11,7 @@ return {
         ["typescript"] = { "prettierd" },
         ["typescriptreact"] = { "prettierd" },
         ["vue"] = { "prettierd" },
+        ["svelte"] = { "prettierd" },
         ["css"] = { "prettierd" },
         ["scss"] = { "prettierd" },
         ["less"] = { "prettierd" },

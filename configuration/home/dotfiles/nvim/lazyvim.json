@@ -3,7 +3,8 @@
     "lazyvim.plugins.extras.formatting.black",
     "lazyvim.plugins.extras.util.gitui",
     "lazyvim.plugins.extras.lang.tailwind",
-    "lazyvim.plugins.extras.lang.sql"
+    "lazyvim.plugins.extras.lang.sql",
+    "lazyvim.plugins.extras.lang.svelte"
   ],
   "news": {
     "NEWS.md": "10960"
