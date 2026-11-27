@@ -84,6 +84,9 @@
           "flakes"
         ];
 
+        # Hide the "Git tree is dirty" warning on each rebuild while editing the config.
+        nix.settings.warn-dirty = false;
+
         # Binary cache for llm-agents.nix (claude-desktop is a ~174 MB app).
         nix.settings.extra-substituters = [ "https://cache.numtide.com" ];
         nix.settings.extra-trusted-public-keys = [

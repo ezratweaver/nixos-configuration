@@ -1,4 +1,10 @@
-{ ... }:
+{ config, ... }:
+let
+  # Link into the repo checkout instead of the Nix store, so edits apply without a rebuild
+  # and programs (such as Lazy writing lazy-lock.json) can write back to the repo.
+  dotfiles = "${config.home.homeDirectory}/nixos-configuration/configuration/home/dotfiles";
+  link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
+in
 {
   home.file = {
     ".config/hypr/" = {
@@ -6,35 +12,17 @@
       recursive = true;
     };
 
-    ".config/nvim/" = {
-      source = ./nvim;
-      recursive = true;
-    };
+    ".config/nvim".source = link "nvim";
 
-    ".zshrc" = {
-      source = ./zsh/zshrc;
-      recursive = true;
-    };
+    ".zshrc".source = link "zsh/zshrc";
 
-    ".config/kitty/" = {
-      source = ./kitty;
-      recursive = true;
-    };
+    ".config/kitty".source = link "kitty";
 
-    ".config/rofi/" = {
-      source = ./rofi;
-      recursive = true;
-    };
+    ".config/rofi".source = link "rofi";
 
-    ".config/waybar/" = {
-      source = ./waybar;
-      recursive = true;
-    };
+    ".config/waybar".source = link "waybar";
 
-    ".config/swaync/" = {
-      source = ./swaync;
-      recursive = true;
-    };
+    ".config/swaync".source = link "swaync";
 
     ".config/opencode/" = {
       source = ./opencode;

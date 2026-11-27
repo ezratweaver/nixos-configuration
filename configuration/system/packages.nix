@@ -66,7 +66,6 @@
     cargo
     openssl
     clang
-    ffmpeg
     ffmpeg-full
 
     # Formatters

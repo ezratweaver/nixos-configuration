@@ -19,7 +19,8 @@ alias l="eza -a --tree --level=1 --icons"
 
 # NixOS aliases
 alias nix-develop="nix develop -c $SHELL"
-alias nxreb="nixos-rebuild switch --sudo --flake ~/nixos-configuration/#$(hostname)"
+alias nxreb="nh os switch ~/nixos-configuration"
+alias nxup="nix flake update --flake ~/nixos-configuration"
 alias nxs="nix-search"
 alias nxrollback="sudo nixos-rebuild switch --rollback"
 alias nxgenerations="sudo nixos-rebuild list-generations"
