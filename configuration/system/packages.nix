@@ -67,6 +67,7 @@
     openssl
     clang
     ffmpeg-full
+    android-tools
 
     # Formatters
     prettierd
