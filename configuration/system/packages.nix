@@ -87,6 +87,7 @@
     codex-desktop
     llm-agents.t3code-desktop
     figma-linux
+    nur.repos.lmdevv.paper-design
     dbeaver-bin
     discord
     signal-desktop
