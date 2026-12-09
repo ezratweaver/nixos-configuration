@@ -17,6 +17,7 @@ in
       nerd-fonts.jetbrains-mono
       nerd-fonts.fira-mono
       roboto
+      inter
       apple-color-emoji
     ];
     fontconfig.defaultFonts.emoji = [ "Apple Color Emoji" ];

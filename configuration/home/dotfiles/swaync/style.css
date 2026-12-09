@@ -1,434 +1,141 @@
+/* Start from the packaged theme and only restyle it to match waybar */
+@import url("file:///run/current-system/sw/etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: #1c1c1e;
+  --noti-border-color: rgba(255, 255, 255, 0.08);
+  --noti-bg: 35, 35, 37;
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: #1c1c1e;
+  --noti-bg-hover: #2a2a2c;
+  --noti-bg-focus: #2a2a2c;
+  --noti-close-bg: rgba(255, 255, 255, 0.08);
+  --noti-close-bg-hover: rgba(255, 255, 255, 0.16);
+  --text-color: #eeeeee;
+  --text-color-disabled: #aaaaaa;
+  --bg-selected: #d0d0d0;
+  --notification-icon-size: 40px;
+  --border-radius: 10px;
+  --notification-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
 * {
-  all: unset;
-  font-size: 14px;
-  font-family: "JetBrains Mono";
-  transition: 200ms;
+  font-family: "Inter", "Roboto", sans-serif;
 }
 
-trough highlight {
-  background: #d0d0d0;
-}
-
-scale trough {
-  margin: 0rem 1rem;
-  background-color: #2a2a2a;
-  min-height: 8px;
-  min-width: 70px;
-}
-
-slider {
-  background-color: #606060;
-}
-
-.floating-notifications.background .notification-row .notification-background {
-  box-shadow:
-    0 0 8px 0 rgba(0, 0, 0, 0.8),
-    inset 0 0 0 1px #2a2a2a;
-  border-radius: 12.6px;
-  margin: 18px;
-  background-color: #141414;
-  color: #d0d0d0;
-  padding: 0;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification {
-  padding: 7px;
-  border-radius: 12.6px;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification.critical {
-  box-shadow: inset 0 0 7px 0 #f38ba8;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification
-  .notification-content {
-  margin: 7px;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification
-  .notification-content
-  .summary {
-  color: #d0d0d0;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification
-  .notification-content
-  .time {
-  color: #aaaaaa;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification
-  .notification-content
-  .body {
-  color: #d0d0d0;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification
-  > *:last-child
-  > * {
-  min-height: 3.4em;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification
-  > *:last-child
-  > *
-  .notification-action {
-  border-radius: 7px;
-  color: #d0d0d0;
-  background-color: #2a2a2a;
-  box-shadow: inset 0 0 0 1px #404040;
-  margin: 7px;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification
-  > *:last-child
-  > *
-  .notification-action:hover {
-  box-shadow: inset 0 0 0 1px #404040;
-  background-color: #2a2a2a;
-  color: #d0d0d0;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .notification
-  > *:last-child
-  > *
-  .notification-action:active {
-  box-shadow: inset 0 0 0 1px #404040;
-  background-color: #606060;
-  color: #d0d0d0;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .close-button {
-  margin: 7px;
-  padding: 2px;
-  border-radius: 6.3px;
-  color: #141414;
-  background-color: #f38ba8;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .close-button:hover {
-  background-color: #eba0ac;
-  color: #141414;
-}
-
-.floating-notifications.background
-  .notification-row
-  .notification-background
-  .close-button:active {
-  background-color: #f38ba8;
-  color: #141414;
+/* Popups and the center share the waybar surface */
+.floating-notifications .notification,
+.control-center {
+  background: linear-gradient(to bottom, #1e1e20, #1c1c1e);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .control-center {
-  box-shadow:
-    0 0 8px 0 rgba(0, 0, 0, 0.8),
-    inset 0 0 0 1px #2a2a2a;
-  border-radius: 12.6px;
-  margin: 18px;
-  background-color: #141414;
-  color: #d0d0d0;
-  padding: 14px;
+  padding: 10px 4px 4px 4px;
 }
 
-.control-center .widget-title > label {
-  color: #d0d0d0;
-  font-size: 1.3em;
-}
-
-.control-center .widget-title button {
-  border-radius: 7px;
-  color: #d0d0d0;
-  background-color: #2a2a2a;
-  box-shadow: inset 0 0 0 1px #404040;
-  padding: 8px;
-}
-
-.control-center .widget-title button:hover {
-  box-shadow: inset 0 0 0 1px #404040;
-  background-color: #505050;
-  color: #d0d0d0;
-}
-
-.control-center .widget-title button:active {
-  box-shadow: inset 0 0 0 1px #404040;
-  background-color: #606060;
-  color: #141414;
-}
-
-.control-center .notification-row .notification-background {
-  border-radius: 7px;
-  color: #d0d0d0;
-  background-color: #2a2a2a;
-  box-shadow: inset 0 0 0 1px #404040;
-  margin-top: 14px;
-}
-
-.control-center .notification-row .notification-background .notification {
-  padding: 7px;
-  border-radius: 7px;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification.critical {
-  box-shadow: inset 0 0 7px 0 #f38ba8;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification
-  .notification-content {
-  margin: 7px;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification
-  .notification-content
-  .summary {
-  color: #d0d0d0;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification
-  .notification-content
-  .time {
-  color: #aaaaaa;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification
-  .notification-content
-  .body {
-  color: #d0d0d0;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification
-  > *:last-child
-  > * {
-  min-height: 3.4em;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification
-  > *:last-child
-  > *
-  .notification-action {
-  border-radius: 7px;
-  color: #d0d0d0;
-  background-color: #000000;
-  box-shadow: inset 0 0 0 1px #404040;
-  margin: 7px;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification
-  > *:last-child
-  > *
-  .notification-action:hover {
-  box-shadow: inset 0 0 0 1px #404040;
-  background-color: #2a2a2a;
-  color: #d0d0d0;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .notification
-  > *:last-child
-  > *
-  .notification-action:active {
-  box-shadow: inset 0 0 0 1px #404040;
-  background-color: #606060;
-  color: #d0d0d0;
-}
-
-.control-center .notification-row .notification-background .close-button {
-  margin: 7px;
-  padding: 2px;
-  border-radius: 6.3px;
-  color: #141414;
-  background-color: #eba0ac;
-}
-
-.close-button {
-  border-radius: 6.3px;
-}
-
-.control-center .notification-row .notification-background .close-button:hover {
-  background-color: #f38ba8;
-  color: #141414;
-}
-
-.control-center
-  .notification-row
-  .notification-background
-  .close-button:active {
-  background-color: #f38ba8;
-  color: #141414;
-}
-
-.control-center .notification-row .notification-background:hover {
-  box-shadow: inset 0 0 0 1px #404040;
-  background-color: #606060;
-  color: #d0d0d0;
-}
-
-.control-center .notification-row .notification-background:active {
-  box-shadow: inset 0 0 0 1px #404040;
-  background-color: #606060;
-  color: #d0d0d0;
-}
-
-.notification.critical progress {
-  background-color: #f38ba8;
-}
-
-.notification.low progress,
-.notification.normal progress {
-  background-color: #606060;
-}
-
-.widget-mpris {
-  padding: 8px 0 0 0;
-  margin: 8px 8px;
-  margin-bottom: 0;
-  border-radius: 6px;
-}
-
-.widget-mpris-player {
-  padding: 10px 10px;
-  margin: 5px 8px;
-  background-color: alpha(#2a2a2a, 0.55);
-  border-radius: 6px;
-  box-shadow: 0px 0px 0.8em rgba(0, 0, 0, 0.15);
-}
-
-.widget-mpris > box > button {
-  margin: 1em 0 0 0;
-  padding: 0.1em;
+.control-center .control-center-list .notification {
+  background: rgb(var(--noti-bg));
   box-shadow: none;
-  border: none;
 }
 
-.widget-mpris .widget-mpris-player .widget-mpris-album-art {
-  border-radius: 0.1em;
-  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.75);
+.notification-row .notification-background {
+  padding: 4px 6px;
 }
 
-.widget-mpris-title {
-  font-weight: 700;
-  font-size: 1em;
+/* Keep popups clear of the bar */
+.floating-notifications .notification-row .notification-background {
+  padding: 8px 6px 4px 6px;
 }
 
-.widget-mpris-subtitle {
-  font-size: 1.1rem;
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+  padding: 4px 6px;
 }
 
-.widget-menubar > box > .menu-button-bar > button > label {
-  font-size: 3rem;
-  padding: 0.5rem 2rem;
+/* Square thumbnails instead of the packaged circle crop */
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  border-radius: 6px;
+  margin: 2px 10px 2px 2px;
 }
 
-.widget-menubar > box > .menu-button-bar > :last-child {
-  color: #f38ba8;
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-weight: 600;
 }
 
-.power-buttons button:hover,
-.powermode-buttons button:hover,
-.screenshot-buttons button:hover {
-  background: #2a2a2a;
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: var(--text-color-disabled);
 }
 
-.control-center .widget-label > label {
-  color: #d0d0d0;
-  font-size: 2rem;
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: var(--text-color-disabled);
+  font-weight: normal;
+  font-size: 12px;
 }
 
-.widget-buttons-grid {
-  padding-top: 1rem;
+.notification-row .notification-background .notification.critical {
+  border-color: #f85149;
 }
 
-.widget-buttons-grid > flowbox > flowboxchild > button label {
-  font-size: 2.5rem;
+/* The close button only shows on hover */
+.notification-row .close-button {
+  opacity: 0;
 }
 
-.widget-volume {
-  padding-top: 1rem;
+.notification-row:hover .close-button {
+  opacity: 1;
 }
 
-.widget-volume label {
-  font-size: 1.5rem;
-  color: #606060;
+.widget-title > label {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.widget-volume trough highlight {
-  background: #606060;
+.widget-title > button {
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--noti-bg));
+  box-shadow: none;
+  font-size: 0.85rem;
 }
 
-.widget-backlight trough highlight {
-  background: #aaaaaa;
+.widget-title > button:hover {
+  background: var(--noti-bg-hover);
 }
 
-.widget-backlight label {
-  font-size: 1.5rem;
-  color: #aaaaaa;
+/* Drop the gray band the packaged theme draws behind a focused row or group */
+.notification-row:focus,
+.notification-row:hover,
+.notification-group:focus {
+  background: transparent;
 }
 
-.widget-backlight .KB {
-  padding-bottom: 1rem;
+.control-center scrollbar {
+  opacity: 0;
 }
 
-.image {
-  padding-right: 0.5rem;
+/* Tighter spacing in the center than the packaged theme */
+.control-center .widget {
+  margin: 4px 6px;
+  padding: 4px;
+}
+
+.notification-group .notification-group-buttons,
+.notification-group .notification-group-headers {
+  margin: 0 6px;
+}
+
+.notification-group .notification-group-close-button .close-button {
+  margin: 6px 10px;
+}
+
+.notification-row:focus,
+.notification-row:focus-visible,
+.notification-group:focus,
+.notification-group:focus-visible {
+  outline: none;
 }

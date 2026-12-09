@@ -1,0 +1,24 @@
+theme = "mono"
+hide_quick_activation = true
+hide_action_hints = true
+selection_wrap = true
+
+# Ctrl+J / Ctrl+K move through lists and the emoji grid, like the old rofi setup
+[keybinds]
+next = ["Down", "ctrl j"]
+previous = ["Up", "ctrl k"]
+down = ["Down", "ctrl j"]
+up = ["Up", "ctrl k"]
+
+[providers]
+default = ["desktopapplications", "calc"]
+empty = ["desktopapplications"]
+
+[columns]
+"symbols" = 5
+
+[placeholders]
+"default" = { input = "Search", list = "No results" }
+"clipboard" = { input = "Clipboard", list = "Empty" }
+"symbols" = { input = "Emoji", list = "No results" }
+"windows" = { input = "Windows", list = "No windows" }

@@ -1,0 +1,2 @@
+# Type the emoji into the focused window once walker has closed and focus has returned
+command = "sh -c 'sleep 0.1; wtype %VALUE%'"

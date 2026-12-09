@@ -43,7 +43,9 @@
   environment.systemPackages = with pkgs; [
     # Hyprland desktop apps
     kitty # terminal
-    (rofi.override { plugins = [ rofi-emoji ]; }) # application launcher
+    walker # application launcher, clipboard history, emoji picker
+    elephant # data provider backend for walker
+    wtype # types the emoji picked in walker
     waybar # status bar
     hyprpaper # wallpaper
     nautilus # file manager
@@ -52,7 +54,9 @@
     celluloid # video viewer
     pinta # image editor
     kooha # video recording
-    hyprshot # screenshots
+    grim # screenshots
+    slurp # screenshot region selection
+    libnotify # notify-send for the screenshot bind
     hyprpolkitagent # authentication agent
     swaynotificationcenter # notifications
     swayosd # brightness/volume notifications
@@ -75,8 +79,6 @@
 
     # Wayland clipboard utilities
     wl-clipboard
-    cliphist
-    wtype # types the emoji picked in rofi
 
     # Theme stuff
     bibata-cursors

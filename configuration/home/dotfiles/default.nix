@@ -18,7 +18,9 @@ in
 
     ".config/kitty".source = link "kitty";
 
-    ".config/rofi".source = link "rofi";
+    ".config/walker".source = link "walker";
+
+    ".config/elephant".source = link "elephant";
 
     ".config/waybar".source = link "waybar";
 

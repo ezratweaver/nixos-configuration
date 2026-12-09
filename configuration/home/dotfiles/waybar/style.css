@@ -1,9 +1,11 @@
 @define-color foreground #eeeeee;
 @define-color foreground-inactive #aaaaaa;
-@define-color background #000000;
+@define-color background #1a1a1a;
+@define-color hover rgba(255, 255, 255, 0.1);
+@define-color critical #f85149;
 
 * {
-  font-family: JetBrainsMono Nerd Font;
+  font-family: JetBrainsMono Nerd Font Propo;
   font-size: 17px;
   padding: 0;
   margin: 0;
@@ -11,74 +13,84 @@
 
 window#waybar {
   color: @foreground;
+  background: transparent;
+}
+
+/* The bar is drawn on the inner box so its drop shadow has room inside the layer surface */
+window#waybar > box {
+  margin: 2px 4px 2px 4px;
+  background: linear-gradient(to bottom, #1e1e20, #1c1c1e);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  /* Kept tight so it fits in the 2px bottom margin without clipping */
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+tooltip {
   background: @background;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
 }
 
-#workspaces {
-  margin-left: 0.3em;
+.modules-left {
+  margin-left: 4px;
 }
 
-#workspaces button:hover {
-  border-color: transparent;
-  background: rgba(255, 255, 255, 0.1);
-  text-shadow: none;
+.modules-right {
+  margin-right: 4px;
+}
+
+/* Every item is an inset pill so hover and active states line up */
+#workspaces button,
+#clock,
+#battery,
+#power-profiles-daemon,
+#wireplumber,
+#bluetooth,
+#network,
+#tray {
+  margin: 4px 0;
+  padding: 0 0.5em;
+  border-radius: 6px;
+}
+
+/* Status icons get more room than workspace numbers */
+#battery,
+#power-profiles-daemon,
+#wireplumber,
+#bluetooth,
+#network,
+#tray {
+  padding: 0 0.62em;
 }
 
 #workspaces button {
-  padding-right: 0.5em;
-  padding-left: 0.5em;
+  border: none;
 }
 
+#workspaces button:hover,
 #workspaces button.active {
   color: @foreground;
-  background: rgba(255, 255, 255, 0.1);
+  background: @hover;
+  text-shadow: none;
 }
 
 #workspaces button.empty {
   color: @foreground-inactive;
 }
 
-#wireplumber.muted {
-  padding-left: 0.1em;
-  padding-right: 0.1em;
-  margin-right: 0.6em;
-}
-
-#wireplumber {
-  padding-left: 0.1em;
-  padding-right: 0.3em;
-  margin-right: 0.6em;
-}
-
-#battery {
-  margin-right: 0.75em;
-}
-
 #battery.critical:not(.charging) {
-  margin-right: 0.75em;
-  background-color: #f85149;
+  background-color: @critical;
 }
 
-#network {
-  padding-right: 0.9em;
-  padding-left: 0.3em;
-  margin-right: 0.6em;
-}
-
-#bluetooth {
-  padding-right: 0.6em;
-  padding-left: 0.5em;
-}
-
-#tray {
-  margin-right: 0.8em;
-  margin-left: -0.3em;
-}
-
+#clock:hover,
+#power-profiles-daemon:hover,
 #wireplumber:hover,
 #network:hover,
-#bluetooth:hover,
-#clock:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+#bluetooth:hover {
+  background-color: @hover;
 }
