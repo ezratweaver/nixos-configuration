@@ -1,0 +1,57 @@
+/* Waybar colors with a slim bar */
+window#osd {
+  background: #191919;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  font-family: "Inter", "Roboto", sans-serif;
+}
+
+window#osd #container {
+  margin: 10px 22px 10px 18px;
+}
+
+window#osd image {
+  margin-right: 6px;
+}
+
+window#osd image,
+window#osd label {
+  color: #eeeeee;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  opacity: 0.5;
+}
+
+window#osd progressbar,
+window#osd segmentedprogress {
+  min-height: 4px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+}
+
+window#osd trough,
+window#osd segment {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+window#osd progress,
+window#osd segment.active {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: #eeeeee;
+}
+
+window#osd segment {
+  margin-left: 6px;
+}
+
+window#osd segment:first-child {
+  margin-left: 0;
+}

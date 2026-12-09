@@ -2,13 +2,13 @@
 @import url("file:///run/current-system/sw/etc/xdg/swaync/style.css");
 
 :root {
-  --cc-bg: #1c1c1e;
+  --cc-bg: #191919;
   --noti-border-color: rgba(255, 255, 255, 0.08);
-  --noti-bg: 35, 35, 37;
+  --noti-bg: 32, 32, 32;
   --noti-bg-alpha: 1;
-  --noti-bg-darker: #1c1c1e;
-  --noti-bg-hover: #2a2a2c;
-  --noti-bg-focus: #2a2a2c;
+  --noti-bg-darker: #191919;
+  --noti-bg-hover: #272727;
+  --noti-bg-focus: #272727;
   --noti-close-bg: rgba(255, 255, 255, 0.08);
   --noti-close-bg-hover: rgba(255, 255, 255, 0.16);
   --text-color: #eeeeee;
@@ -25,17 +25,39 @@
   font-family: "Inter", "Roboto", sans-serif;
 }
 
-/* Popups and the center share the waybar surface */
-.floating-notifications .notification,
-.control-center {
-  background: linear-gradient(to bottom, #1e1e20, #1c1c1e);
+/* Popups share the waybar surface */
+.floating-notifications .notification {
+  background: linear-gradient(to bottom, #1b1b1b, #191919);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
+/* The center uses the walker surface.
+   swaync gives both the window and the inner .widgets box exactly control-center-height, and GTK
+   adds any vertical padding, border or margin on top of that. Anything vertical on .control-center
+   or .widgets makes the content taller than the visible area, so the center scrolls and the header
+   moves. So: the border is an inset shadow, the room for the drop shadow is window padding, and the
+   top and bottom spacing are margins on the first and last widgets. */
+#control-center-window {
+  padding: 0 20px 28px 20px;
+}
+
 .control-center {
-  padding: 10px 4px 4px 4px;
+  background: linear-gradient(to bottom, #191919, #151515);
+  border: none;
+  border-radius: 10px;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: 0 8px;
+}
+
+/* .widget.widget-title so it wins over the later .control-center .widget margin */
+.control-center .widget.widget-title {
+  margin-top: 12px;
 }
 
 .control-center .control-center-list .notification {
@@ -44,22 +66,33 @@
 }
 
 .notification-row .notification-background {
-  padding: 4px 6px;
+  padding: 4px 0;
 }
 
-/* Keep popups clear of the bar */
+/* Keep popups clear of the bar, with room around them for the shadow */
 .floating-notifications .notification-row .notification-background {
-  padding: 8px 6px 4px 6px;
+  padding: 2px 12px 14px 12px;
+}
+
+/* Popups float over windows, so they get a lighter surface, a lit top edge and a real shadow */
+.floating-notifications .notification {
+  background: linear-gradient(to bottom, #232323, #1d1d1d);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content {
-  padding: 4px 6px;
+  padding: 8px 10px;
 }
 
 /* Square thumbnails instead of the packaged circle crop */
 .notification-row .notification-background .notification .notification-default-action .notification-content .image {
   border-radius: 6px;
-  margin: 2px 10px 2px 2px;
+  margin: 0 10px 0 0;
+  min-height: 36px;
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
@@ -74,6 +107,12 @@
   color: var(--text-color-disabled);
   font-weight: normal;
   font-size: 12px;
+  margin-right: 4px;
+}
+
+/* The close button takes the time's place on hover */
+.notification-row:hover .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  opacity: 0;
 }
 
 .notification-row .notification-background .notification.critical {
@@ -120,8 +159,8 @@
 
 /* Tighter spacing in the center than the packaged theme */
 .control-center .widget {
-  margin: 4px 6px;
-  padding: 4px;
+  margin: 4px 0;
+  padding: 4px 8px;
 }
 
 .notification-group .notification-group-buttons,
@@ -138,4 +177,105 @@
 .notification-group:focus,
 .notification-group:focus-visible {
   outline: none;
+}
+
+/* Media player as a plain card: small cover, no blurred background */
+.widget-mpris .widget-mpris-player {
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--noti-bg));
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-background {
+  opacity: 0;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 10px;
+  background-color: transparent;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
+  -gtk-icon-size: 48px;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle {
+  font-size: 13px;
+  color: var(--text-color-disabled);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button:hover {
+  background-color: var(--noti-bg-hover);
+}
+
+
+/* Player carousel arrows: in the side gutters, shown only on hover. The negative margin is only on
+   the outer side, so the arrows sit in the padding, the card keeps the notification card width,
+   and the card never covers them. */
+.widget-mpris > box > button {
+  opacity: 0;
+  min-width: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  -gtk-icon-size: 12px;
+  transition: opacity 150ms ease;
+}
+
+.widget-mpris > box > button:first-child {
+  margin-left: -14px;
+}
+
+.widget-mpris > box > button:last-child {
+  margin-right: -14px;
+}
+
+.widget-mpris:hover > box > button {
+  opacity: 0.6;
+}
+
+.widget-mpris:hover > box > button:hover {
+  opacity: 1;
+}
+
+.widget-mpris:hover > box > button:disabled {
+  opacity: 0.2;
+}
+
+
+/* Text only empty state. The icon has a fixed pixel-size of 96 that CSS cannot change, so hide it
+   and remove its height. */
+.control-center .control-center-list-placeholder image {
+  opacity: 0;
+  margin: -48px 0;
+}
+
+.control-center .control-center-list-placeholder label {
+  font-size: 13px;
+}
+
+.widget-mpris carouselindicatordots {
+  margin-top: 6px;
+}
+
+/* Remove the space between the media dots and the notification list so it matches the space above the dots */
+.control-center .widget-mpris {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.control-center .widget-notifications {
+  margin-top: 0;
+  padding-top: 0;
+  margin-bottom: 8px;
 }

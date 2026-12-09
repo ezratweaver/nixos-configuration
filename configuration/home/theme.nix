@@ -26,6 +26,14 @@
 
   home.sessionVariables.GTK_THEME = "Adwaita-dark";
 
+  home.pointerCursor = {
+    name = "Bibata-Modern-Classic";
+    package = pkgs.bibata-cursors;
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+  };
+
   qt = {
     enable = true;
     platformTheme.name = "adwaita";

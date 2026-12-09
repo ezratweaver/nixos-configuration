@@ -3,19 +3,21 @@ hide_quick_activation = true
 hide_action_hints = true
 selection_wrap = true
 
-# Ctrl+J / Ctrl+K move through lists and the emoji grid, like the old rofi setup
+# Ctrl+H/J/K/L move through lists and the emoji grid, like the old rofi setup
 [keybinds]
 next = ["Down", "ctrl j"]
 previous = ["Up", "ctrl k"]
 down = ["Down", "ctrl j"]
 up = ["Up", "ctrl k"]
+left = ["Left", "ctrl h"]
+right = ["Right", "ctrl l"]
 
 [providers]
 default = ["desktopapplications", "calc"]
 empty = ["desktopapplications"]
 
 [columns]
-"symbols" = 5
+"symbols" = 8
 
 [placeholders]
 "default" = { input = "Search", list = "No results" }

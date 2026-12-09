@@ -1,6 +1,6 @@
 @define-color foreground #eeeeee;
 @define-color foreground-inactive #aaaaaa;
-@define-color background #1a1a1a;
+@define-color background #171717;
 @define-color hover rgba(255, 255, 255, 0.1);
 @define-color critical #f85149;
 
@@ -19,7 +19,7 @@ window#waybar {
 /* The bar is drawn on the inner box so its drop shadow has room inside the layer surface */
 window#waybar > box {
   margin: 2px 4px 2px 4px;
-  background: linear-gradient(to bottom, #1e1e20, #1c1c1e);
+  background: linear-gradient(to bottom, #1b1b1b, #191919);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top-color: rgba(255, 255, 255, 0.08);
   border-bottom-color: rgba(0, 0, 0, 0.2);
@@ -32,7 +32,7 @@ window#waybar > box {
 
 tooltip {
   background: @background;
-  border: 1px solid #2a2a2a;
+  border: 1px solid #272727;
   border-radius: 8px;
 }
 
@@ -54,7 +54,7 @@ tooltip {
 #network,
 #tray {
   margin: 4px 0;
-  padding: 0 0.5em;
+  padding: 0 0.5em 0 0.58em;
   border-radius: 6px;
 }
 
@@ -66,6 +66,25 @@ tooltip {
 #network,
 #tray {
   padding: 0 0.62em;
+}
+
+/* Each tray icon is its own pill, like the status icons, so the padding moves from the tray to its
+   items. The icons carry a little side space of their own, so their padding is slightly smaller. */
+#tray {
+  padding: 0;
+}
+
+#tray > widget {
+  border-radius: 6px;
+}
+
+/* GTK3 event boxes ignore padding, so the image inside each tray item carries it */
+#tray > widget > image {
+  padding: 0 0.52em;
+}
+
+#tray > widget:hover {
+  background-color: @hover;
 }
 
 #workspaces button {
@@ -93,4 +112,9 @@ tooltip {
 #network:hover,
 #bluetooth:hover {
   background-color: @hover;
+}
+
+/* The wifi glyph has a wide right side bearing, so trim that side to match the other icon gaps */
+#network {
+  padding-right: 0.5em;
 }

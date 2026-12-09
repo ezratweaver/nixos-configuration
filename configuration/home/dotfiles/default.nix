@@ -20,11 +20,12 @@ in
 
     ".config/walker".source = link "walker";
 
-    ".config/elephant".source = link "elephant";
 
     ".config/waybar".source = link "waybar";
 
     ".config/swaync".source = link "swaync";
+
+    ".config/swayosd".source = link "swayosd";
 
     ".config/opencode/" = {
       source = ./opencode;

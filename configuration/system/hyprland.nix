@@ -45,7 +45,6 @@
     kitty # terminal
     walker # application launcher, clipboard history, emoji picker
     elephant # data provider backend for walker
-    wtype # types the emoji picked in walker
     waybar # status bar
     hyprpaper # wallpaper
     nautilus # file manager
