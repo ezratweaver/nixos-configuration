@@ -12,6 +12,7 @@
   # Desktop environment
   programs.hyprland.enable = true;
   programs.hyprland.portalPackage = pkgs.xdg-desktop-portal-hyprland;
+  programs.gpu-screen-recorder.enable = true;
 
   # Greeter
   services.greetd = {
@@ -52,7 +53,7 @@
     loupe # image viewer
     celluloid # video viewer
     pinta # image editor
-    kooha # video recording
+    gpu-screen-recorder-gtk # video recording
     grim # screenshots
     slurp # screenshot region selection
     libnotify # notify-send for the screenshot bind
