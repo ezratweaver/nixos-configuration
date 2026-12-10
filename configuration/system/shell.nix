@@ -28,6 +28,8 @@
     };
   };
 
+  programs.nix-index-database.comma.enable = true;
+
   users.defaultUserShell = pkgs.zsh;
   users.users.${username}.shell = pkgs.zsh;
 

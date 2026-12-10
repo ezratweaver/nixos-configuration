@@ -2,7 +2,7 @@
 @define-color foreground-inactive #aaaaaa;
 @define-color background #171717;
 @define-color hover rgba(255, 255, 255, 0.1);
-@define-color critical #f85149;
+@define-color critical #b62324;
 
 * {
   font-family: JetBrainsMono Nerd Font Propo;
@@ -104,6 +104,7 @@ tooltip {
 
 #battery.critical:not(.charging) {
   background-color: @critical;
+  margin-right: 4px;
 }
 
 #clock:hover,

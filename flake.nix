@@ -25,6 +25,11 @@
     # Nix Flatpak
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs-2605";
+    };
+
   };
 
   outputs =
@@ -99,6 +104,7 @@
         inputs.home-manager.nixosModules.home-manager
         inputs.nix-flatpak.nixosModules.nix-flatpak
         inputs.adw-bluetooth-git.nixosModules.default
+        inputs.nix-index-database.nixosModules.nix-index
         homeManagerConfig
         nixpkgsConfig
       ];

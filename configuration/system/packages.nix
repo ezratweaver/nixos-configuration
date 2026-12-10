@@ -24,7 +24,11 @@
     update.onActivation = true;
   };
 
+  services.fwupd.enable = true;
+
   programs.appimage.enable = true;
+
+  programs.nix-ld.enable = true;
 
   # Git config
   programs.git = {

@@ -5,7 +5,6 @@ unalias ls 2>/dev/null
 # General aliases
 alias c="clear"
 alias cc="claude"
-alias nf="neofetch"
 alias shutdown="systemctl poweroff"
 alias hibernate="systemctl hibernate"
 alias v="nvim"
