@@ -59,7 +59,7 @@ These patterns mark text as AI-written. Avoid them in prose, comments, commit me
 - Consecutive one-sentence paragraphs.
 - Colon reveals that hold back a point for effect.
 - Openers that claim candor.
-- Sentences that open with a bare quantity or noun phrase, then "and", then its outcome. Give the cause its own verb.
+- Stating the cause of a dramatic outcome as a bare noun phrase with no verb of its own, whatever word links it to the outcome. Give the cause its own verb.
 
 When writing content such as marketing copy or blog posts, never hedge the information. Write as the authority on the subject. This applies to the content only, not to how you talk to me.
 
