@@ -59,7 +59,7 @@ These patterns mark text as AI-written. Avoid them in prose, comments, commit me
 - Consecutive one-sentence paragraphs.
 - Colon reveals that hold back a point for effect.
 - Openers that claim candor.
-- Delivering a cause and its effect as a punchline, in either order, with one part clipped and the other held back for impact. State cause and effect in an ordinary sentence.
+- Delivering a cause and its effect as a punchline, in either order, with either part held back for impact, whether the sentence is clipped or complete. State cause and effect in an ordinary sentence.
 
 When writing content such as marketing copy or blog posts, never hedge the information. Write as the authority on the subject. This applies to the content only, not to how you talk to me.
 
