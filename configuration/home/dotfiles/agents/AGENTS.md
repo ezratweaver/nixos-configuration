@@ -59,7 +59,7 @@ These patterns mark text as AI-written. Avoid them in prose, comments, commit me
 - Consecutive one-sentence paragraphs.
 - Colon reveals that hold back a point for effect.
 - Openers that claim candor.
-- Sentences built around a dramatic contrast in size, effort or time, in either direction. If both facts matter, state them plainly and let the reader see the contrast.
+- Sentences that open with a bare quantity or noun phrase, then "and", then its outcome. Give the cause its own verb.
 
 When writing content such as marketing copy or blog posts, never hedge the information. Write as the authority on the subject. This applies to the content only, not to how you talk to me.
 
