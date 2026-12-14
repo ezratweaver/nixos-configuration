@@ -10,7 +10,7 @@ Always plan out whatever I tell you to do, and confirm with me the approach you'
 
 Never run git commit or git push, and never amend or force-push. I will do all commits and pushes myself.
 
-Never use staccato sentences
+Never use staccato sentences, including slogan-style closers.
 
 No gratuitous text/additions or eyebrow elements, read less is more by jakub
 
@@ -38,6 +38,29 @@ Before finishing, inspect the diff specifically for these anti-patterns. Remove 
 Sometimes I might want to implement things step by step, when I do I'll tell you to implement it in step mode, which means you should come up with a plan, break it into steps, and then go step by step, and only go to the next step once you've gotten my approval after the previous step has been completed.
 
 Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.
+
+## Writing patterns to avoid
+
+These patterns mark text as AI-written. Avoid them in prose, comments, commit messages and docs.
+
+- Contrast reframes that reject a claim nobody made in order to state the real point.
+- Filler that announces importance instead of showing it.
+- Stock transitions that move to the next point without adding information.
+- Overused words: dependable, clearer, quietly, practical, steady, shift, signal, compound, land, earn, "the work".
+- Telling the reader how to interpret a fact.
+- Inflated verbs where "is" or "has" would do.
+- Trailing "-ing" clauses that explain what the sentence means.
+- Hedge sandwiches that grant a point and then qualify it.
+- Problem paragraphs that end on an upbeat note.
+- Grouping things in threes by reflex.
+- Stock openers and closers that restate the topic or summarize what was just said.
+- Vague words where a specific word would do.
+- Rhetorical setup questions that the next sentence answers.
+- Consecutive one-sentence paragraphs.
+- Colon reveals that hold back a point for effect.
+- Openers that claim candor.
+
+When writing content such as marketing copy or blog posts, never hedge the information. Write as the authority on the subject. This applies to the content only, not to how you talk to me.
 
 ## Final reports after code changes
 
