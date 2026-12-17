@@ -4,11 +4,17 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Notifications
+import ".."
 
 Rectangle {
     id: card
 
     required property Notification notification
+    property string bodyText: notification.body
+    property url badgeSource
+    readonly property var secondaryActions: notification.actions.filter(action => action.identifier !== "default")
+    property var visibleActions: secondaryActions
+    property alias dismissButton: dismiss
     readonly property var defaultAction: notification.actions.find(action => action.identifier === "default")
     signal activated
 
@@ -59,6 +65,26 @@ Rectangle {
             }
             visible: status === Image.Ready
             fillMode: Image.PreserveAspectFit
+
+            Rectangle {
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                anchors.margins: -4
+                width: 20
+                height: 20
+                radius: 10
+                color: card.color
+                visible: badge.status === Image.Ready
+
+                Image {
+                    id: badge
+                    anchors.centerIn: parent
+                    width: 16
+                    height: 16
+                    source: card.notification.image ? card.badgeSource : ""
+                    fillMode: Image.PreserveAspectFit
+                }
+            }
         }
 
         ColumnLayout {
@@ -77,7 +103,7 @@ Rectangle {
             }
             Text {
                 Layout.fillWidth: true
-                text: card.notification.body
+                text: card.bodyText
                 textFormat: Text.PlainText
                 visible: text.length > 0
                 color: "#cccccc"
@@ -88,17 +114,19 @@ Rectangle {
             Flow {
                 id: actionRow
                 Layout.fillWidth: true
+                Layout.topMargin: 6
                 visible: actions.count > 0
-                spacing: 5
+                spacing: 8
 
                 Repeater {
                     id: actions
-                    model: card.notification.actions.filter(action => action.identifier !== "default")
+                    model: card.visibleActions
 
                     PanelButton {
                         required property var modelData
                         text: modelData.text
-                        width: Math.min(implicitWidth, actionRow.width)
+                        height: 34
+                        width: Math.min(implicitWidth + 8, actionRow.width)
                         onClicked: {
                             card.activated();
                             modelData.invoke();
@@ -109,6 +137,7 @@ Rectangle {
         }
 
         PanelButton {
+            id: dismiss
             iconOnly: true
             text: "󰅖"
             Accessible.name: "Dismiss"

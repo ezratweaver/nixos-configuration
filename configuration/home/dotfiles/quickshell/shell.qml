@@ -7,6 +7,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
+import "notifications"
 
 ShellRoot {
     id: root
@@ -143,7 +144,7 @@ ShellRoot {
                     boundsBehavior: Flickable.StopAtBounds
                     ScrollBar.vertical: ScrollBar {}
 
-                    delegate: NotificationCard {
+                    delegate: NotificationDelegate {
                         required property var modelData
                         width: ListView.view.width
                         notification: modelData
@@ -166,7 +167,7 @@ ShellRoot {
             Repeater {
                 model: popups
 
-                NotificationCard {
+                NotificationDelegate {
                     id: banner
                     required property int index
                     required property Notification notice

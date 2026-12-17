@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Io
 import Quickshell.Services.Mpris
 
 Rectangle {
@@ -10,13 +11,42 @@ Rectangle {
     property var selected
     readonly property var player: players.includes(selected) ? selected : preferred
 
-    onPreferredChanged: selected = null
+    readonly property string artwork: player?.trackArtUrl ?? ""
+    readonly property bool remoteArtwork: /^https?:\/\//i.test(artwork)
+
+    onPreferredChanged: {
+        if (selected)
+            selected = null;
+    }
 
     visible: !!player
     implicitHeight: 76
     radius: 10
     color: "#202020"
     border.color: "#14ffffff"
+
+    Instantiator {
+        id: download
+        model: card.remoteArtwork ? [card.artwork] : []
+
+        delegate: Process {
+            required property string modelData
+            property string image: ""
+
+            command: ["curl", "-qfgsSL", "--proto", "=http,https", "--max-time", "10", "--max-filesize", "5M", modelData]
+            running: true
+            stdout: StdioCollector {
+                id: bytes
+            }
+
+            onExited: code => {
+                if (code === 0)
+                    image = "data:application/octet-stream;base64," + Qt.btoa(bytes.data);
+                else
+                    console.warn("Artwork download failed", code);
+            }
+        }
+    }
 
     RowLayout {
         anchors.fill: parent
@@ -40,8 +70,8 @@ Rectangle {
             Image {
                 id: cover
                 anchors.fill: parent
-                source: card.player?.trackArtUrl ?? ""
-                asynchronous: true
+                source: card.remoteArtwork ? (download.object?.image ?? "") : card.artwork
+                asynchronous: !card.remoteArtwork
                 fillMode: Image.PreserveAspectCrop
                 clip: true
             }
