@@ -20,10 +20,9 @@ in
 
     ".config/walker".source = link "walker";
 
-
     ".config/waybar".source = link "waybar";
 
-    ".config/swaync".source = link "swaync";
+    ".config/quickshell/desktop".source = link "quickshell";
 
     ".config/swayosd".source = link "swayosd";
 

@@ -58,7 +58,7 @@
     slurp # screenshot region selection
     libnotify # notify-send for the screenshot bind
     hyprpolkitagent # authentication agent
-    swaynotificationcenter # notifications
+    quickshell # notifications
     swayosd # brightness/volume notifications
     hyprlock # screen lock
     hypridle # idle management

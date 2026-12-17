@@ -42,7 +42,7 @@
         "today": "<span color='#ffffff'><b><u>{}</u></b></span>",
       },
     },
-    "on-click": "swaync-client -t -sw",
+    "on-click": "qs -c desktop ipc call notifications toggle",
   },
 
   "battery": {
