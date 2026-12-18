@@ -13,6 +13,7 @@ ShellRoot {
     id: root
 
     property bool open: false
+    readonly property string googleMessagesPrefix: "messages.google.com\n\n"
     readonly property var history: server.trackedNotifications.values.slice().reverse()
     readonly property var focusedScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
 
@@ -45,6 +46,17 @@ ShellRoot {
         }
     }
 
+    function updatesConversation(previous: Notification, incoming: Notification): bool {
+        if (!incoming.body.startsWith(googleMessagesPrefix) || !previous.body.startsWith(googleMessagesPrefix))
+            return false;
+        if (previous.appName !== incoming.appName || previous.desktopEntry !== incoming.desktopEntry)
+            return false;
+
+        const count = /\s+•\s+\d+ new$/;
+        const conversation = incoming.summary.replace(count, "");
+        return conversation !== incoming.summary && conversation === previous.summary.replace(count, "");
+    }
+
     NotificationServer {
         id: server
         actionsSupported: true
@@ -62,10 +74,15 @@ ShellRoot {
                 return;
 
             for (let i = 0; i < popups.count; ++i) {
-                if (popups.get(i).notice === notification) {
+                const previous = popups.get(i).notice;
+                if (previous !== notification && !root.updatesConversation(previous, notification))
+                    continue;
+
+                if (previous !== notification && previous.transient)
+                    previous.expire();
+                else
                     popups.remove(i);
-                    break;
-                }
+                break;
             }
             popups.append({
                 notice: notification
@@ -295,6 +312,7 @@ ShellRoot {
                         required property var modelData
                         width: ListView.view.width
                         notification: modelData
+                        googleMessagesPrefix: root.googleMessagesPrefix
                         onActivated: root.open = false
 
                         Connections {
@@ -333,6 +351,7 @@ ShellRoot {
                     required property int index
                     required property Notification notice
                     notification: notice
+                    googleMessagesPrefix: root.googleMessagesPrefix
                     width: banners.width
 
                     Connections {

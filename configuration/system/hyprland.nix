@@ -66,7 +66,6 @@
     # System utilities for Hyprland
     brightnessctl
     pamixer
-    pwvucontrol
     playerctl
     networkmanagerapplet
     nmgui

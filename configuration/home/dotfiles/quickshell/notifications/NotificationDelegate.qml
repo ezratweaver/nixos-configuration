@@ -7,7 +7,7 @@ Loader {
     id: selector
 
     required property Notification notification
-    readonly property string googleMessagesPrefix: "messages.google.com\n\n"
+    required property string googleMessagesPrefix
     signal activated
 
     enabled: !exitAnimation.running && opacity > 0

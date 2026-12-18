@@ -8,6 +8,7 @@ NotificationCard {
 
     bodyText: notification.body.slice(messagePrefix.length)
     badgeSource: "google-messages.png"
+    fallbackIcon: badgeSource
     visibleActions: secondaryActions.filter(action => action.identifier !== "settings")
 
     states: State {

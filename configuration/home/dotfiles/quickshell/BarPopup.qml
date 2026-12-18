@@ -12,6 +12,7 @@ PopupWindow {
     property MenuMotion motion
     property bool open: false
     property bool tooltip: false
+    property real windowBodyHeight: body.height
     property real centerX: 0
     readonly property int popupX: Math.max(8, Math.min(centerX - width / 2, bar.width - width - 8))
     readonly property int padding: tooltip ? 0 : 7
@@ -27,7 +28,7 @@ PopupWindow {
     anchor.rect.x: popupX
     anchor.rect.y: bar.height - 2
     implicitWidth: body.width + padding * 2
-    implicitHeight: body.height + padding * 2 + 4
+    implicitHeight: windowBodyHeight + padding * 2 + 4
     color: "transparent"
     visible: open || surface.opacity > 0
 
@@ -40,7 +41,7 @@ PopupWindow {
     Rectangle {
         id: surface
         width: parent.width
-        height: parent.height - 4
+        height: popup.body.height + popup.padding * 2
         y: popup.motion ? 4 + popup.motion.offset : 4 * opacity
         layer.enabled: popup.motion?.running ?? false
         layer.smooth: true

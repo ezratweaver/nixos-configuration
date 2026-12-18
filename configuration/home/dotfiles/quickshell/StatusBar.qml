@@ -73,7 +73,7 @@ PanelWindow {
             id: hintDelay
             interval: 240
             onTriggered: {
-                if (profiles.open || trayMenu.open)
+                if (profiles.open || trayMenu.open || audioPopup.open)
                     return;
 
                 hintText.text = button.hint;
@@ -126,6 +126,11 @@ PanelWindow {
         }
     }
 
+    AudioPopup {
+        id: audioPopup
+        bar: statusBar
+    }
+
     PowerMenu {
         id: profiles
         bar: statusBar
@@ -174,7 +179,7 @@ PanelWindow {
 
         Row {
             anchors.right: parent.right
-            anchors.rightMargin: 4
+            anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
 
             BarButton {
@@ -206,17 +211,18 @@ PanelWindow {
             }
 
             BarButton {
+                id: speaker
                 readonly property var sink: Pipewire.defaultAudioSink
                 readonly property var audio: sink?.audio
                 label: audio && !audio.muted ? "󰕾" : "󰖁"
                 hint: sink?.description ?? ""
                 detail: audio ? Math.round(audio.volume * 100) + "%" : ""
-                acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+                acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
                 onClicked: mouse => {
                     if (mouse.button === Qt.MiddleButton)
                         statusBar.muteRequested();
                     else
-                        statusBar.openSettings("pwvucontrol");
+                        audioPopup.showAudio(speaker, mouse.button === Qt.RightButton);
                 }
                 onWheel: wheel => {
                     if (wheel.angleDelta.y)

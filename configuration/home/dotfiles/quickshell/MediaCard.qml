@@ -165,7 +165,6 @@ Rectangle {
 
             PanelButton {
                 iconOnly: true
-                hoverEnabled: false
                 text: "󰒮"
                 Accessible.name: "Previous"
                 enabled: card.player?.canGoPrevious ?? false
@@ -173,7 +172,6 @@ Rectangle {
             }
             PanelButton {
                 iconOnly: true
-                hoverEnabled: false
                 highlighted: true
                 text: card.player?.isPlaying ? "󰏤" : "󰐊"
                 Accessible.name: card.player?.isPlaying ? "Pause" : "Play"
@@ -182,7 +180,6 @@ Rectangle {
             }
             PanelButton {
                 iconOnly: true
-                hoverEnabled: false
                 text: "󰒭"
                 Accessible.name: "Next"
                 enabled: card.player?.canGoNext ?? false

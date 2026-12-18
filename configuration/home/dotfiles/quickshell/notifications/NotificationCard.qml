@@ -12,6 +12,7 @@ Rectangle {
     required property Notification notification
     property string bodyText: notification.body
     property url badgeSource
+    property url fallbackIcon
     readonly property var secondaryActions: notification.actions.filter(action => action.identifier !== "default")
     property var visibleActions: secondaryActions
     property alias dismissButton: dismiss
@@ -48,6 +49,16 @@ Rectangle {
             Layout.alignment: Qt.AlignTop
             Layout.preferredWidth: 36
             Layout.preferredHeight: 36
+            visible: status === Image.Ready
+            source: avatar.status === Image.Error || avatar.status === Image.Null ? card.fallbackIcon : ""
+            fillMode: Image.PreserveAspectFit
+        }
+
+        Image {
+            id: avatar
+            Layout.alignment: Qt.AlignTop
+            Layout.preferredWidth: 36
+            Layout.preferredHeight: 36
             source: {
                 const image = card.notification.image;
                 const prefix = "image://icon/";
@@ -59,7 +70,7 @@ Rectangle {
                     return Quickshell.hasThemeIcon(icon) ? image : "";
                 }
 
-                if (image || !card.notification.appIcon)
+                if (image || card.fallbackIcon.toString() || !card.notification.appIcon)
                     return image;
 
                 return Quickshell.iconPath(card.notification.appIcon, true);
