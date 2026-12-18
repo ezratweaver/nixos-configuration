@@ -24,8 +24,6 @@ in
 
     ".config/quickshell/desktop".source = link "quickshell";
 
-    ".config/swayosd".source = link "swayosd";
-
     ".config/opencode/" = {
       source = ./opencode;
       recursive = true;

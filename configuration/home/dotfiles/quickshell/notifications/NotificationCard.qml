@@ -17,8 +17,9 @@ Rectangle {
     property alias dismissButton: dismiss
     readonly property var defaultAction: notification.actions.find(action => action.identifier === "default")
     signal activated
+    signal dismissRequested
 
-    implicitHeight: content.implicitHeight + 24
+    implicitHeight: Math.max(64, content.implicitHeight + 24)
     radius: 10
     color: hover.hovered ? "#272727" : "#202020"
     border.color: "#14ffffff"
@@ -39,7 +40,7 @@ Rectangle {
         id: content
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.top: parent.top
+        anchors.verticalCenter: parent.verticalCenter
         anchors.margins: 12
         spacing: 10
 
@@ -141,7 +142,7 @@ Rectangle {
             iconOnly: true
             text: "󰅖"
             Accessible.name: "Dismiss"
-            onClicked: card.notification.dismiss()
+            onClicked: card.dismissRequested()
         }
     }
 }

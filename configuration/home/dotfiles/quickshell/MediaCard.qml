@@ -8,9 +8,13 @@ import Quickshell.Io
 import Quickshell.Services.Mpris
 import Quickshell.Widgets
 
-Item {
+Rectangle {
     id: card
+    radius: 10
+    color: "#202020"
+    border.color: "#14ffffff"
 
+    required property real menuHeight
     property bool menuOpen: false
 
     readonly property var players: Mpris.players.values.filter(p => p.isPlaying || p.canPlay)
@@ -32,13 +36,12 @@ Item {
     }
 
     visible: !!player
-    implicitHeight: controls.height
-    readonly property real menuHeight: menu.implicitHeight + 14
+    implicitHeight: 64
     property real menuFade: menuOpen ? 1 : 0
 
     Behavior on menuFade {
         NumberAnimation {
-            duration: 120
+            duration: 280
             easing.type: Easing.InOutCubic
         }
     }
@@ -75,15 +78,14 @@ Item {
     }
 
     RowLayout {
-        id: controls
-        width: card.width
-        height: 52
-        spacing: 12
+        anchors.fill: parent
+        anchors.margins: 12
+        spacing: 10
 
         ClippingRectangle {
-            radius: 7
-            Layout.preferredWidth: 52
-            Layout.preferredHeight: 52
+            radius: 6
+            Layout.preferredWidth: 36
+            Layout.preferredHeight: 36
             color: "#303030"
 
             Text {
@@ -104,17 +106,12 @@ Item {
             }
 
             Button {
-                id: switcher
                 anchors.fill: parent
                 enabled: card.players.length > 1
+                hoverEnabled: true
                 Accessible.name: "Choose player"
                 onClicked: card.menuOpen = !card.menuOpen
                 opacity: enabled && (hovered || visualFocus || card.menuOpen) ? 1 : 0
-
-                HoverHandler {
-                    enabled: switcher.enabled
-                    cursorShape: Qt.PointingHandCursor
-                }
 
                 Behavior on opacity {
                     NumberAnimation {
@@ -139,7 +136,7 @@ Item {
 
         ColumnLayout {
             Layout.fillWidth: true
-            spacing: 3
+            spacing: 4
 
             Text {
                 Layout.fillWidth: true
@@ -156,7 +153,7 @@ Item {
                 text: card.player?.trackArtist || ""
                 textFormat: Text.PlainText
                 visible: text.length > 0
-                color: "#aaaaaa"
+                color: "#cccccc"
                 font.family: "Inter"
                 font.pixelSize: 13
                 elide: Text.ElideRight
@@ -168,6 +165,7 @@ Item {
 
             PanelButton {
                 iconOnly: true
+                hoverEnabled: false
                 text: "󰒮"
                 Accessible.name: "Previous"
                 enabled: card.player?.canGoPrevious ?? false
@@ -175,9 +173,8 @@ Item {
             }
             PanelButton {
                 iconOnly: true
+                hoverEnabled: false
                 highlighted: true
-                implicitWidth: 34
-                implicitHeight: 34
                 text: card.player?.isPlaying ? "󰏤" : "󰐊"
                 Accessible.name: card.player?.isPlaying ? "Pause" : "Play"
                 enabled: card.player?.canTogglePlaying ?? false
@@ -185,6 +182,7 @@ Item {
             }
             PanelButton {
                 iconOnly: true
+                hoverEnabled: false
                 text: "󰒭"
                 Accessible.name: "Next"
                 enabled: card.player?.canGoNext ?? false
@@ -195,7 +193,7 @@ Item {
 
     Column {
         id: menu
-        y: controls.height + 14
+        y: card.height + 8
         width: card.width
         enabled: card.menuOpen
         opacity: Math.max(0, card.menuFade * 2 - 1)
@@ -212,10 +210,15 @@ Item {
             height: 8
         }
 
-        Repeater {
+        ListView {
+            width: card.width
+            height: Math.min(contentHeight, card.menuHeight - y)
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
             model: card.players
+            ScrollBar.vertical: ScrollBar {}
 
-            Button {
+            delegate: Button {
                 id: option
                 required property var modelData
                 readonly property string appId: modelData.desktopEntry || modelData.identity

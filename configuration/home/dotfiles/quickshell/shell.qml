@@ -16,6 +16,10 @@ ShellRoot {
     readonly property var history: server.trackedNotifications.values.slice().reverse()
     readonly property var focusedScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
 
+    Osd {
+        screen: root.focusedScreen
+    }
+
     ListModel {
         id: popups
     }
@@ -62,6 +66,7 @@ ShellRoot {
             return;
         }
 
+        calendar.reset();
         popups.clear();
         for (const notification of history.slice()) {
             if (notification.transient)
@@ -72,7 +77,7 @@ ShellRoot {
     component NotificationWindow: PanelWindow {
         screen: root.focusedScreen
         anchors.top: true
-        margins.top: 4
+        margins.top: 0
         implicitWidth: 420
         color: "transparent"
         exclusionMode: ExclusionMode.Normal
@@ -81,8 +86,8 @@ ShellRoot {
 
     NotificationWindow {
         id: panel
-        // Keep the Wayland surface stable while the input mask follows the visible panel.
-        implicitHeight: Math.max(center.historyHeight, center.playerHeight)
+        implicitWidth: 790
+        implicitHeight: 384
         mask: Region {
             item: center
         }
@@ -97,12 +102,9 @@ ShellRoot {
 
         Rectangle {
             id: center
-            width: parent.width
-            readonly property real historyHeight: layout.y + layout.height + 16
-            readonly property real playerHeight: media.y + media.height + media.menuHeight + 16
-            property real menuProgress: media.menuOpen ? 1 : 0
-
-            height: historyHeight + (playerHeight - historyHeight) * menuProgress
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: parent.width - (parent.width - divider.x) * media.menuFade
+            height: parent.height
             clip: true
             opacity: root.open ? 1 : 0
 
@@ -110,15 +112,6 @@ ShellRoot {
                 enabled: root.open
                 NumberAnimation {
                     duration: 150
-                    easing.type: Easing.OutCubic
-                }
-            }
-
-            Behavior on menuProgress {
-                id: transition
-                enabled: root.open
-                NumberAnimation {
-                    duration: transition.targetValue ? 200 : 180
                     easing.type: Easing.OutCubic
                 }
             }
@@ -134,83 +127,165 @@ ShellRoot {
                     root.open = false;
             }
 
-            MediaCard {
-                id: media
-                x: 16
-                y: 16
-                width: parent.width - 32
+            Rectangle {
+                id: divider
+                opacity: Math.max(0, 1 - media.menuFade * 4)
+                x: 426
+                y: 18
+                width: 1
+                height: parent.height - 36
+                color: "#343434"
             }
 
-            Column {
+            MonthCalendar {
+                id: calendar
+                opacity: divider.opacity
+                visible: opacity > 0
+                enabled: !media.menuOpen
+                anchors.left: divider.right
+                width: panel.width - divider.x - divider.width - 36
+                anchors.margins: 18
+                y: 24
+                height: parent.height - 42
+            }
+
+            MediaCard {
+                id: media
+                x: 18
+                y: 18
+                width: divider.x - 36
+                menuHeight: layout.height
+            }
+
+            Item {
                 id: layout
                 readonly property bool hasHistory: root.history.length > 0
 
-                x: 16
-                y: media.visible ? media.y + media.height : 16
-                topPadding: media.visible && hasHistory ? 12 : 0
-                width: parent.width - 32
-                spacing: 12
+                x: media.x
+                y: media.visible ? media.y + media.height + 8 : 18
+                width: media.width
+                height: parent.height - y - 18
                 enabled: !media.menuOpen
                 visible: opacity > 0
                 opacity: Math.max(0, 1 - media.menuFade * 2)
 
-                Rectangle {
-                    visible: media.visible && layout.hasHistory
-                    width: parent.width
-                    height: 1
-                    color: "#343434"
+                PanelButton {
+                    id: clearButton
+                    anchors.bottom: parent.bottom
+                    visible: layout.hasHistory
+                    text: "Clear all"
+                    width: 80
+                    height: 34
+                    onClicked: historyList.clearAll()
+
+                    background: Rectangle {
+                        radius: height / 2
+                        color: clearButton.hovered ? "#414141" : "#303030"
+                    }
                 }
 
                 Item {
-                    visible: layout.hasHistory
-                    width: parent.width
-                    height: 30
+                    id: emptyState
 
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: "Notifications"
-                        font.family: "Inter"
-                        font.pixelSize: 15
-                        font.weight: Font.DemiBold
-                        color: "#eeeeee"
+                    visible: !layout.hasHistory
+                    anchors.fill: parent
+                    opacity: visible ? 1 : 0
+
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: 200
+                            easing.type: Easing.OutCubic
+                        }
                     }
 
-                    PanelButton {
-                        anchors.right: parent.right
-                        text: "Clear all"
-                        flat: true
-                        onClicked: {
-                            for (const notification of root.history.slice())
-                                notification.dismiss();
+                    Column {
+                        anchors.centerIn: parent
+                        anchors.verticalCenterOffset: 4 * (1 - emptyState.opacity)
+                        spacing: 11
+
+                        Image {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            width: 56
+                            height: 46
+                            source: "notifications/inbox.svg"
+                        }
+
+                        Text {
+                            text: "No notifications"
+                            font.family: "Inter"
+                            font.pixelSize: 14
+                            color: "#c9c9c9"
                         }
                     }
                 }
 
-                Text {
-                    visible: !media.visible && root.history.length === 0
-                    width: parent.width
-                    horizontalAlignment: Text.AlignHCenter
-                    text: "No notifications"
-                    font.family: "Inter"
-                    font.pixelSize: 14
-                    color: "#aaaaaa"
-                }
-
                 ListView {
+                    id: historyList
+
+                    function clearAll(): void {
+                        if (clearTimer.running)
+                            return;
+
+                        clearTimer.pending = root.history.slice();
+                        let delay = 0;
+                        for (let i = 0; i < count; ++i) {
+                            const card = itemAtIndex(i) as NotificationDelegate;
+                            if (!card || card.y + card.height <= contentY || card.y >= contentY + height)
+                                continue;
+
+                            card.animateExit(delay, null);
+                            delay += 30;
+                        }
+
+                        clearTimer.interval = 150 + Math.max(0, delay - 30);
+                        clearTimer.start();
+                    }
+
+                    Timer {
+                        id: clearTimer
+                        property var pending
+
+                        onTriggered: {
+                            for (const notification of pending) {
+                                if (root.history.includes(notification))
+                                    notification.dismiss();
+                            }
+                            pending = [];
+                        }
+                    }
+
                     width: parent.width
-                    height: Math.min(contentHeight, 340)
+                    height: clearButton.y - 12
                     visible: layout.hasHistory
                     spacing: 8
                     clip: true
-                    model: root.open ? root.history : null
+                    interactive: !clearTimer.running
+                    model: ScriptModel {
+                        values: root.open ? root.history : []
+                    }
+                    removeDisplaced: Transition {
+                        NumberAnimation {
+                            property: "y"
+                            duration: 180
+                            easing.type: Easing.OutCubic
+                        }
+                    }
                     boundsBehavior: Flickable.StopAtBounds
                     ScrollBar.vertical: ScrollBar {}
 
                     delegate: NotificationDelegate {
+                        id: historyCard
                         required property var modelData
                         width: ListView.view.width
                         notification: modelData
                         onActivated: root.open = false
+
+                        Connections {
+                            target: historyCard.notification
+                            function onClosed(): void {
+                                historyCard.active = false;
+                            }
+                        }
                     }
                 }
             }
@@ -223,6 +298,13 @@ ShellRoot {
 
         Column {
             id: banners
+            move: Transition {
+                NumberAnimation {
+                    property: "y"
+                    duration: 180
+                    easing.type: Easing.OutCubic
+                }
+            }
             width: parent.width
             spacing: 8
 
@@ -254,12 +336,12 @@ ShellRoot {
                             return n.urgency === NotificationUrgency.Low ? 5000 : 10000;
                         }
                         running: interval > 0
-                        onTriggered: {
+                        onTriggered: banner.animateExit(0, () => {
                             if (banner.notification.transient)
                                 banner.notification.expire();
                             else
                                 popups.remove(banner.index);
-                        }
+                        })
                     }
                 }
             }
