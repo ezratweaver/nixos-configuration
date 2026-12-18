@@ -13,7 +13,7 @@ Button {
     contentItem: Text {
         id: label
         text: button.text
-        color: "#eeeeee"
+        color: button.highlighted ? "#191919" : "#eeeeee"
         font.family: button.iconOnly ? "JetBrainsMono Nerd Font Propo" : "Inter"
         font.pixelSize: button.iconOnly ? 17 : 13
         font.weight: Font.Medium
@@ -23,8 +23,14 @@ Button {
     }
 
     background: Rectangle {
-        radius: 7
-        color: button.hovered || button.down ? "#333333" : "transparent"
-        border.color: button.iconOnly ? "transparent" : "#20ffffff"
+        radius: button.highlighted ? height / 2 : 7
+        color: {
+            const active = button.hovered || button.down;
+            if (button.highlighted)
+                return active ? "#cccccc" : "#eeeeee";
+
+            return active ? "#333333" : "transparent";
+        }
+        border.color: button.iconOnly || button.flat ? "transparent" : "#20ffffff"
     }
 }
