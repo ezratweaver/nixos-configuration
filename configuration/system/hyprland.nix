@@ -46,7 +46,6 @@
     kitty # terminal
     walker # application launcher, clipboard history, emoji picker
     elephant # data provider backend for walker
-    waybar # status bar
     hyprpaper # wallpaper
     nautilus # file manager
     eww # widgets
@@ -58,7 +57,7 @@
     slurp # screenshot region selection
     libnotify # notify-send for the screenshot bind
     hyprpolkitagent # authentication agent
-    quickshell # notifications and OSD
+    quickshell # status bar, notifications and OSD
     hyprlock # screen lock
     hypridle # idle management
     hyprpicker # color picker

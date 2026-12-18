@@ -17,7 +17,20 @@ ShellRoot {
     readonly property var focusedScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
 
     Osd {
+        id: osd
         screen: root.focusedScreen
+    }
+
+    Variants {
+        model: Quickshell.screens
+
+        StatusBar {
+            required property var modelData
+            screen: modelData
+            onClockClicked: root.open = !root.open
+            onVolumeRequested: delta => osd.controls.volume(delta)
+            onMuteRequested: osd.controls.mute()
+        }
     }
 
     ListModel {
@@ -61,10 +74,8 @@ ShellRoot {
     }
 
     onOpenChanged: {
-        if (!open) {
-            media.menuOpen = false;
+        if (!open)
             return;
-        }
 
         calendar.reset();
         popups.clear();
@@ -89,9 +100,13 @@ ShellRoot {
         implicitWidth: 790
         implicitHeight: 384
         mask: Region {
-            item: center
+            item: root.open ? center : null
         }
-        visible: root.open
+        visible: root.open || center.opacity > 0
+        onVisibleChanged: {
+            if (!visible)
+                media.menuOpen = false;
+        }
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
 
         HyprlandFocusGrab {
@@ -106,14 +121,16 @@ ShellRoot {
             width: parent.width - (parent.width - divider.x) * media.menuFade
             height: parent.height
             clip: true
-            opacity: root.open ? 1 : 0
+            opacity: motion.opacity
+            y: motion.offset
+            scale: motion.zoom
+            transformOrigin: Item.Top
+            layer.enabled: motion.running
+            layer.smooth: true
 
-            Behavior on opacity {
-                enabled: root.open
-                NumberAnimation {
-                    duration: 150
-                    easing.type: Easing.OutCubic
-                }
+            MenuMotion {
+                id: motion
+                open: root.open
             }
 
             radius: 14
@@ -261,7 +278,7 @@ ShellRoot {
                     clip: true
                     interactive: !clearTimer.running
                     model: ScriptModel {
-                        values: root.open ? root.history : []
+                        values: panel.visible ? root.history : []
                     }
                     removeDisplaced: Transition {
                         NumberAnimation {

@@ -20,8 +20,6 @@ in
 
     ".config/walker".source = link "walker";
 
-    ".config/waybar".source = link "waybar";
-
     ".config/quickshell/desktop".source = link "quickshell";
 
     ".config/opencode/" = {

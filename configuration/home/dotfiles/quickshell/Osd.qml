@@ -85,7 +85,10 @@ PanelWindow {
         objects: [Pipewire.defaultAudioSink, Pipewire.defaultAudioSource]
     }
 
+    readonly property alias controls: controls
+
     IpcHandler {
+        id: controls
         target: "osd"
 
         function volume(delta: int): void {
